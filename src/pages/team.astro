@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import MemberCard from '../components/MemberCard.astro';
+import team from '../lib/team';
+
+const id = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+---
+<Base title="Team" current="team" description={`The ${team.year} team of Glitch, IIT Hyderabad's video game club: the heads, the GameDev, Design and E-Sports cores, and our mentors.`}>
+  <section class="wrap intro">
+    <p class="label">The {team.year} Roster</p>
+    <h1><span class="glitch" data-text="Team" data-glitch-load>Team</span></h1>
+    <p class="lead">The people who run Glitch this year: the heads, the cores of our GameDev, Design and E-Sports teams, and our mentors.</p>
+  </section>
+
+  {team.groups.map((g, i) => (
+    <section class="wrap group" aria-labelledby={id(g.name)}>
+      <div class="group-head" data-reveal>
+        <h2 id={id(g.name)}>{g.name}</h2>
+        <span class="rule" aria-hidden="true"></span>
+      </div>
+      <ul class:list={['grid', { big: i === 0 }]}>
+        {g.members.map((m) => <li><MemberCard m={m} big={i === 0} /></li>)}
+      </ul>
+    </section>
+  ))}
+</Base>
+
+<style>
+  .intro { padding-top: var(--u8); }
+  .group { margin-top: var(--u8); }
+  .group-head { display: flex; align-items: center; gap: var(--u2); margin-bottom: var(--u3); }
+  .group-head h2 { margin: 0; }
+  .rule { flex: 1; height: 4px; background: repeating-linear-gradient(90deg, var(--line) 0 8px, transparent 8px 12px); }
+  .grid {
+    display: grid; gap: var(--u2) var(--u1); list-style: none; padding: 0; margin: 0;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr));
+  }
+  @media (min-width: 600px) { .grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--u2); } }
+  .grid.big { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: var(--u2); } /* heads share the full width */
+</style>

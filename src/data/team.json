@@ -1,0 +1,48 @@
+{
+  "year": "2026–27",
+  "groups": [
+    {
+      "name": "Heads",
+      "members": [
+        { "name": "Vijay Badde", "role": "Overall Head", "photo": "team/vijay.jpg", "bio": "high performance athelete ki ki ki ra ra sweat sweat", "github": "https://github.com/vjs5", "linkedin": "https://www.linkedin.com/in/vijaya-sreyas-badde-b03214323/", "instagram": "https://www.instagram.com/vijaymarshall81/" },
+        { "name": "Devadath Sabarish", "role": "GameDev Head", "photo": "team/devadath.jpg", "bio": "Top o' the morning laddies", "github": "https://github.com/devanthecoder", "linkedin": "https://www.linkedin.com/in/devadath-sabarish-674191327/", "instagram": "https://www.instagram.com/dev_the_instagra186/" },
+        { "name": "Dhwanith M", "role": "E-Sports Head", "github": "https://github.com/DhwanithM", "linkedin": "https://www.linkedin.com/in/dhwanith-m-doddahundi-491800380/", "instagram": "https://www.instagram.com/dhwanith_m" }
+      ]
+    },
+    {
+      "name": "GameDev Cores",
+      "members": [
+        { "name": "Pushkar Gudla", "photo": "team/pushkar.jpg", "bio": "Why?", "github": "https://github.com/GPushkar1611", "linkedin": "https://www.linkedin.com/in/pushkar-gudla-a0233a36b/", "instagram": "https://www.instagram.com/pushkargudla_2006/" },
+        { "name": "B. Sai Likith Reddy", "photo": "team/likith.jpg", "github": "https://github.com/Likith-1206", "linkedin": "https://www.linkedin.com/in/sailikithreddybheri/", "instagram": "https://www.instagram.com/sailikithreddybheri/" },
+        { "name": "Chakradhari", "photo": "team/chakradhari.jpg", "bio": "I am", "github": "https://github.com/chakri2301", "linkedin": "https://www.linkedin.com/in/chakradhari-kothauppari-535866370/", "instagram": "https://www.instagram.com/chakri.nsww/" },
+        { "name": "Nikil O Sivakumaar", "photo": "team/nikil.jpg", "bio": "I also exist, like the rest", "github": "https://github.com/Nick-il", "linkedin": "https://www.linkedin.com/in/nikil-o-sivakumaar-125b98376/", "instagram": "https://www.instagram.com/nick_il007/" }
+      ]
+    },
+    {
+      "name": "Design Cores",
+      "members": [
+        { "name": "Tanishq Singh", "photo": "team/tanishq.jpg", "bio": "I exist", "github": "https://github.com/tanis3050", "linkedin": "https://www.linkedin.com/in/tanishq-singh-6b4407379/", "instagram": "https://www.instagram.com/tanishq_1732/" },
+        { "name": "Khushhal Garg", "photo": "team/khushhal.jpg", "instagram": "https://www.instagram.com/khushhal_garg__" },
+        { "name": "Dwarak A", "github": "https://github.com/Dwarak-A", "linkedin": "https://www.linkedin.com/in/dwarak-a-287108360", "instagram": "https://www.instagram.com/dwarak_0/" }
+      ]
+    },
+    {
+      "name": "E-Sports Cores",
+      "members": [
+        { "name": "Taraka Abhinav", "photo": "team/taraka.jpg", "bio": "I too exist like others", "github": "https://github.com/Taraka-Abhinav", "instagram": "https://www.instagram.com/abhiop_.1207/" },
+        { "name": "Sudarshan D", "photo": "team/sudarshan.jpg", "bio": "Lorem ipsum dolor sit amet", "github": "https://github.com/SudarshanD2007", "linkedin": "https://www.linkedin.com/in/sudarshan-d-520954374/", "instagram": "https://www.instagram.com/yourboisudarshan/" },
+        { "name": "Anirudh Boyina", "bio": "Clinically proven human", "github": "https://github.com/anirudhboyina", "linkedin": "https://www.linkedin.com/in/anirudh-boyina-9b2320379/" },
+        { "name": "Neev Arsid", "photo": "team/neev.jpg", "github": "https://github.com/NeevArsid", "linkedin": "https://www.linkedin.com/in/neev-arsid-23bb08412", "instagram": "https://www.instagram.com/neev.arsid_26/" },
+        { "name": "Aravind Kumar", "bio": "Iam a human", "github": "https://github.com/ARAVIND12KUMAR", "instagram": "https://www.instagram.com/k.v.a.k.12/" }
+      ]
+    },
+    {
+      "name": "Mentors",
+      "members": [
+        { "name": "Suchit Srivastava", "bio": "what-", "github": "https://github.com/BleuApple", "linkedin": "https://www.linkedin.com/in/suchit-srivastava-0a3a12325/", "instagram": "https://www.instagram.com/blue.apple.ooll/" },
+        { "name": "Sashim Suryawanshi", "photo": "team/sashim.jpg", "bio": "no food?", "github": "https://github.com/sashimss", "linkedin": "https://www.linkedin.com/in/sashimsuryawanshi/", "instagram": "https://www.instagram.com/sashim.suryawanshi/" },
+        { "name": "Krishna Teja" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+---
+import { Image } from 'astro:assets';
+import BrandIcon from './BrandIcon.astro';
+import { image } from '../lib/images';
+
+interface Member { name: string; role?: string; bio?: string; photo?: string; github?: string; linkedin?: string; instagram?: string }
+interface Props { m: Member; big?: boolean }
+const { m, big = false } = Astro.props;
+const initials = m.name.split(/\s+/).filter((w) => /^[A-Z]/.test(w) && !w.endsWith('.')).map((w) => w[0]).slice(0, 2).join('');
+const links = ([['github', 'GitHub'], ['linkedin', 'LinkedIn'], ['instagram', 'Instagram']] as const)
+  .filter(([k]) => m[k]).map(([k, label]) => ({ icon: k, label, href: m[k]! }));
+---
+<article class:list={['card', { big }]} data-tilt data-glitch-hover data-reveal data-dissolve>
+  <div class="art crt">
+    {m.photo
+      ? <Image class="glitch-img" src={image(m.photo)} alt="" widths={[300, 600]} sizes={big ? '(min-width: 1000px) 420px, 100vw' : '(min-width: 1000px) 220px, 50vw'} />
+      : <div class="none glitch-img" aria-hidden="true">{initials}</div>}
+    {m.role && <p class="role">{m.role}</p>}
+  </div>
+  <div class="info">
+    <h3><span class="glitch" data-text={m.name}>{m.name}</span></h3>
+    {m.bio && <p class="bio soft">“{m.bio}”</p>}
+    {links.length > 0 && (
+      <ul class="links">
+        {links.map((l) => <li><a href={l.href} aria-label={`${m.name} on ${l.label}`}><BrandIcon name={l.icon} /></a></li>)}
+      </ul>
+    )}
+  </div>
+</article>
+
+<style>
+  .card {
+    position: relative; display: grid; grid-template-rows: auto 1fr; height: 100%;
+    background: var(--panel);
+    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform 0.25s ease, background 0.2s;
+  }
+  .card::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.2s;
+    background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgb(255 255 255 / 0.09), transparent 50%);
+  }
+  .card:hover { background: var(--panel-2); }
+  .card:hover::after { opacity: 1; }
+  .art { aspect-ratio: 4 / 5; background: var(--bg); }
+  .art :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s steps(4); }
+  .card:hover .art :global(img) { transform: scale(1.05); }
+  /* No photo yet: big initials on a pixel dot grid */
+  .none {
+    display: grid; place-items: center; height: 100%;
+    background: radial-gradient(var(--line) 1px, transparent 1.5px) 0 0 / 8px 8px, var(--panel-2);
+    color: var(--amber); font: 900 clamp(3rem, 9vw, 6rem)/1 var(--font-display); letter-spacing: 0.02em;
+  }
+  .role {
+    position: absolute; left: 0; bottom: 0; z-index: 2; margin: 0; padding: 4px var(--u1);
+    background: var(--accent); color: var(--bg); font: 900 1.25rem/1.15 var(--font-display); letter-spacing: 0.03em;
+  }
+  .info { display: flex; flex-direction: column; gap: 6px; padding: var(--u1) var(--u1) 6px; }
+  .big .info { padding: var(--u2) var(--u2) var(--u1); }
+  h3 { margin: 0; font-size: 1.125rem; overflow-wrap: anywhere; }
+  .big h3 { font-size: 1.625rem; }
+  .card:hover h3 { color: var(--amber); }
+  .bio { margin: 0; font-size: var(--b-small); }
+  .big .bio { font-size: var(--b-body); }
+  .links { display: flex; list-style: none; padding: 0; margin: auto 0 0 -6px; }
+  .links a { display: grid; place-items: center; width: var(--u3); height: var(--u3); color: var(--soft); }
+  .links a:hover { color: var(--amber); }
+  .links :global(.brand) { width: 20px; height: 20px; }
+  @media (prefers-reduced-motion: reduce) {
+    .card, .art :global(img) { transition: none; }
+    .card:hover .art :global(img) { transform: none; }
+  }
+</style>
