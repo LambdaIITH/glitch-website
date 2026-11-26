@@ -31,7 +31,17 @@ export const Games = z.array(z.object({
 
 export const Club = z.object({
   email: z.email(), discord: url, itch: url, instagram: url, linkedin: url, github: url,
-  leads: z.array(z.object({ name: text, role: text })),
+});
+
+export const Team = z.object({
+  year: text,
+  groups: z.array(z.object({
+    name: text,
+    members: z.array(z.object({
+      name: text, role: text.or(blank).optional(), bio: text.or(blank).optional(), photo: image.or(blank).optional(),
+      github: url.or(blank).optional(), linkedin: url.or(blank).optional(), instagram: url.or(blank).optional(),
+    })),
+  })),
 });
 
 /** Throw a readable build error naming the file and the bad field. */

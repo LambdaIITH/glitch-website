@@ -50,7 +50,8 @@ Everything lives in `src/data/`:
 | `events.json` | Every event: dates (`YYYY-MM-DD`), kind (`game-dev`, `esports` or `community`), venue, summary, public links. The Events page, Home and `/api/events.json` all read it. |
 | `games.json` | The games list. Images go in `src/assets/` and are named by their path there. |
 | `cogito.json` | Cogito's frozen final standings. |
-| `club.json` | Contact links and the current leads. |
+| `club.json` | Contact links. |
+| `team.json` | This year's team for the Team page, in groups; the first group (Heads) also shows on Join. Photos go in `src/assets/team/` as 4:5 portraits with metadata stripped. |
 
 Home's "next event" is worked out when the site is built, so the site rebuilds every night (`.github/workflows/deploy.yml`).
 

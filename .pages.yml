@@ -259,17 +259,3 @@ content:
         pattern:
           regex: "^https://"
           message: Start with https://
-      - name: leads
-        label: Leads
-        type: object
-        list: true
-        description: Names and roles only. No phone numbers.
-        fields:
-          - name: name
-            label: Name
-            type: string
-            required: true
-          - name: role
-            label: Role
-            type: string
-            required: true

@@ -2,6 +2,9 @@
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import club from '../lib/club';
+import team from '../lib/team';
+
+const heads = team.groups[0].members; // the Heads group comes first in team.json
 
 // The club's two domains, as its selection mails describe them
 const domains = [
@@ -32,10 +35,11 @@ const domains = [
   <section>
     <h2>Leads</h2>
     <ul class="leads">
-      {club.leads.map((l) => (
+      {heads.map((l) => (
         <li><strong>{l.name}</strong><br /><span class="soft">{l.role}</span></li>
       ))}
     </ul>
+    <p><a class="link-icon" href="/team/">Meet the Whole Team <Icon name="arrow" /></a></p>
   </section>
 
   </div>
