@@ -17,7 +17,6 @@ const id = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
       <div class="group-head" data-reveal>
         <h2 id={id(g.name)}>{g.name}</h2>
         <span class="rule" aria-hidden="true"></span>
-        <span class="num" aria-hidden="true">{String(g.members.length).padStart(2, '0')}</span>
       </div>
       <ul class:list={['grid', { big: i === 0 }]}>
         {g.members.map((m) => <li><MemberCard m={m} big={i === 0} /></li>)}
@@ -32,7 +31,6 @@ const id = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
   .group-head { display: flex; align-items: center; gap: var(--u2); margin-bottom: var(--u3); }
   .group-head h2 { margin: 0; }
   .rule { flex: 1; height: 4px; background: repeating-linear-gradient(90deg, var(--line) 0 8px, transparent 8px 12px); }
-  .group-head .num { color: var(--amber); }
   .grid {
     display: grid; gap: var(--u2) var(--u1); list-style: none; padding: 0; margin: 0;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr));
